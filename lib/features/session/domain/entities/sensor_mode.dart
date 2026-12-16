@@ -1,0 +1,4 @@
+enum SensorMode {
+  real,
+  simulated,
+}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'core/config/app_theme.dart';
 import 'core/config/supabase_config.dart';
 import 'core/di/app_dependencies.dart';
 import 'features/session/presentation/bloc/session_cubit.dart';
@@ -26,13 +27,7 @@ class LogisticsApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF1565C0),
-        brightness: Brightness.light,
-      ),
-    );
+    final theme = AppTheme.light();
 
     if (initError != null) {
       return MaterialApp(
@@ -43,21 +38,42 @@ class LogisticsApp extends StatelessWidget {
           body: Center(
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.settings_rounded, size: 56),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'Configuración incompleta',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: const BoxDecoration(
+                          color: AppColors.dangerSoft,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.settings_rounded,
+                          size: 36,
+                          color: AppColors.danger,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Configuración incompleta',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        initError!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    initError!,
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                ),
               ),
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/config/app_theme.dart';
 import '../../domain/entities/chat_message.dart';
 import '../../domain/entities/message_sender_role.dart';
 
@@ -22,26 +23,34 @@ class ChatMessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     if (message.isSystem) {
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 14),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: colorScheme.errorContainer,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: colorScheme.error.withValues(alpha: 0.45)),
+            color: AppColors.dangerSoft,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppColors.danger.withValues(alpha: 0.4),
+              width: 1.2,
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.warning_amber_rounded,
-                color: colorScheme.onErrorContainer,
-                size: 22,
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: AppColors.danger.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.warning_amber_rounded,
+                  color: AppColors.danger,
+                  size: 20,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -51,21 +60,21 @@ class ChatMessageBubble extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        const Text(
                           'ALERTA DEL SISTEMA',
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w900,
                             letterSpacing: 0.6,
-                            color: colorScheme.onErrorContainer,
+                            color: AppColors.danger,
                           ),
                         ),
                         Text(
                           _formatTime(message.createdAt),
                           style: TextStyle(
                             fontSize: 11,
-                            color: colorScheme.onErrorContainer
-                                .withValues(alpha: 0.8),
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.danger.withValues(alpha: 0.8),
                           ),
                         ),
                       ],
@@ -73,10 +82,10 @@ class ChatMessageBubble extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       message.content,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onErrorContainer,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -99,18 +108,17 @@ class ChatMessageBubble extends StatelessWidget {
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.78,
         ),
-        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 14),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
-          color: isOwn
-              ? colorScheme.primaryContainer
-              : colorScheme.surfaceContainerHighest,
+          color: isOwn ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(16),
-            topRight: const Radius.circular(16),
-            bottomLeft: Radius.circular(isOwn ? 16 : 4),
-            bottomRight: Radius.circular(isOwn ? 4 : 16),
+            topLeft: const Radius.circular(18),
+            topRight: const Radius.circular(18),
+            bottomLeft: Radius.circular(isOwn ? 18 : 4),
+            bottomRight: Radius.circular(isOwn ? 4 : 18),
           ),
+          border: isOwn ? null : Border.all(color: AppColors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,10 +130,10 @@ class ChatMessageBubble extends StatelessWidget {
                   senderLabel,
                   style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                     color: isOwn
-                        ? colorScheme.onPrimaryContainer
-                        : colorScheme.onSurfaceVariant,
+                        ? Colors.white.withValues(alpha: 0.9)
+                        : AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -133,10 +141,9 @@ class ChatMessageBubble extends StatelessWidget {
                   _formatTime(message.createdAt),
                   style: TextStyle(
                     fontSize: 11,
-                    color: (isOwn
-                            ? colorScheme.onPrimaryContainer
-                            : colorScheme.onSurfaceVariant)
-                        .withValues(alpha: 0.7),
+                    color: isOwn
+                        ? Colors.white.withValues(alpha: 0.75)
+                        : AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -146,9 +153,7 @@ class ChatMessageBubble extends StatelessWidget {
               message.content,
               style: TextStyle(
                 fontSize: 15,
-                color: isOwn
-                    ? colorScheme.onPrimaryContainer
-                    : colorScheme.onSurface,
+                color: isOwn ? Colors.white : AppColors.textPrimary,
               ),
             ),
           ],

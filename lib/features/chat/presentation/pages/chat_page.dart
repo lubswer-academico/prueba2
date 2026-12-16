@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/config/app_theme.dart';
 import '../../application/use_cases/get_chat_history_use_case.dart';
 import '../../application/use_cases/send_chat_message_use_case.dart';
 import '../../application/use_cases/watch_chat_messages_use_case.dart';
@@ -83,7 +84,13 @@ class _ChatViewState extends State<_ChatView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(roleTitle),
+        title: Row(
+          children: [
+            const Icon(Icons.forum_rounded, size: 20),
+            const SizedBox(width: 10),
+            Text(roleTitle),
+          ],
+        ),
       ),
       body: Column(
         children: [
@@ -104,15 +111,26 @@ class _ChatViewState extends State<_ChatView> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Icons.chat_bubble_outline_rounded,
-                            size: 48,
-                            color: Theme.of(context).colorScheme.outline,
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: const BoxDecoration(
+                              color: AppColors.primarySoft,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.chat_bubble_outline_rounded,
+                              size: 36,
+                              color: AppColors.primary,
+                            ),
                           ),
                           const SizedBox(height: 12),
-                          Text(
+                          const Text(
                             'Aún no hay mensajes en este traslado.',
-                            style: Theme.of(context).textTheme.bodyLarge,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -140,14 +158,15 @@ class _ChatViewState extends State<_ChatView> {
               if (state.errorMessage == null) return const SizedBox.shrink();
               return Container(
                 width: double.infinity,
-                color: Theme.of(context).colorScheme.errorContainer,
+                color: AppColors.dangerSoft,
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 child: Text(
                   state.errorMessage!,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
-                    color: Theme.of(context).colorScheme.onErrorContainer,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.danger,
                   ),
                 ),
               );
@@ -157,13 +176,9 @@ class _ChatViewState extends State<_ChatView> {
             top: false,
             child: Container(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                border: Border(
-                  top: BorderSide(
-                    color: Theme.of(context).colorScheme.outlineVariant,
-                  ),
-                ),
+              decoration: const BoxDecoration(
+                color: AppColors.surface,
+                border: Border(top: BorderSide(color: AppColors.border)),
               ),
               child: Row(
                 children: [
@@ -172,14 +187,9 @@ class _ChatViewState extends State<_ChatView> {
                       controller: _textController,
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _handleSend(),
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         hintText: 'Escribe un mensaje...',
-                        filled: true,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(24),
-                          borderSide: BorderSide.none,
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
+                        contentPadding: EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 10,
                         ),
@@ -191,6 +201,14 @@ class _ChatViewState extends State<_ChatView> {
                     buildWhen: (prev, curr) => prev.isSending != curr.isSending,
                     builder: (context, state) {
                       return FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                        ),
                         onPressed: state.isSending ? null : _handleSend,
                         icon: const Icon(Icons.send_rounded, size: 18),
                         label: const Text('Enviar'),

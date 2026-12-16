@@ -83,17 +83,33 @@ class _SupervisorView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          title: const Text('Panel Supervisor'),
+          title: const Row(
+            children: [
+              Icon(Icons.map_rounded, size: 22),
+              SizedBox(width: 10),
+              Text('Supervisor'),
+            ],
+          ),
           actions: [
             IconButton(
               onPressed: () => _openChat(context),
-              icon: const Icon(Icons.chat_rounded),
+              icon: const Icon(Icons.chat_bubble_rounded),
               tooltip: 'Abrir chat',
             ),
-            TextButton.icon(
-              onPressed: () => _exitRole(context),
-              icon: const Icon(Icons.logout_rounded),
-              label: const Text('Salir'),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () => _exitRole(context),
+                icon: const Icon(Icons.logout_rounded, size: 18),
+                label: const Text('Salir'),
+              ),
             ),
           ],
         ),

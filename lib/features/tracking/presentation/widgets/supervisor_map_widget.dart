@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../../../core/config/app_constants.dart';
+import '../../../../core/config/app_theme.dart';
 import '../../domain/entities/geo_point.dart';
 import '../../domain/entities/vehicle_position.dart';
 
@@ -64,7 +65,7 @@ class _SupervisorMapWidgetState extends State<SupervisorMapWidget> {
       CircleOptions(
         geometry: _toLatLng(AppConstants.deliveryPoint),
         circleRadius: 10.0,
-        circleColor: '#D32F2F',
+        circleColor: '#DC2626',
         circleStrokeColor: '#FFFFFF',
         circleStrokeWidth: 3.0,
       ),
@@ -81,7 +82,7 @@ class _SupervisorMapWidgetState extends State<SupervisorMapWidget> {
         CircleOptions(
           geometry: target,
           circleRadius: 10.0,
-          circleColor: '#1565C0',
+          circleColor: '#1E63B5',
           circleStrokeColor: '#FFFFFF',
           circleStrokeWidth: 3.0,
         ),
@@ -107,7 +108,7 @@ class _SupervisorMapWidgetState extends State<SupervisorMapWidget> {
       _routeLine = await controller.addLine(
         LineOptions(
           geometry: geometry,
-          lineColor: '#1565C0',
+          lineColor: '#1E63B5',
           lineWidth: 4.5,
           lineOpacity: 0.85,
         ),
@@ -152,22 +153,31 @@ class _SupervisorMapWidgetState extends State<SupervisorMapWidget> {
         Positioned(
           top: 12,
           left: 12,
-          child: Card(
-            elevation: 2,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _LegendItem(color: Colors.blue.shade800, label: 'Vehículo'),
-                  const SizedBox(height: 4),
-                  _LegendItem(
-                    color: Colors.red.shade700,
-                    label: 'Punto de entrega',
-                  ),
-                ],
-              ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.94),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.border),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _LegendItem(color: AppColors.primary, label: 'Vehículo'),
+                SizedBox(height: 5),
+                _LegendItem(
+                  color: AppColors.danger,
+                  label: 'Punto de entrega',
+                ),
+              ],
             ),
           ),
         ),
@@ -176,6 +186,8 @@ class _SupervisorMapWidgetState extends State<SupervisorMapWidget> {
           bottom: 12,
           child: FloatingActionButton.small(
             heroTag: 'recenter_map_fab',
+            backgroundColor: AppColors.navy,
+            foregroundColor: Colors.white,
             onPressed: _recenterCamera,
             tooltip: 'Centrar mapa',
             child: const Icon(Icons.my_location_rounded),
@@ -198,18 +210,22 @@ class _LegendItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 12,
-          height: 12,
+          width: 11,
+          height: 11,
           decoration: BoxDecoration(
             color: color,
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white, width: 1.5),
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: 7),
         Text(
           label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/config/app_constants.dart';
+import '../../../../core/config/app_theme.dart';
 import '../../../../core/di/app_dependencies.dart';
 import '../../../braking/application/use_cases/register_braking_use_case.dart';
 import '../../../braking/domain/repositories/braking_repository.dart';
@@ -105,17 +106,33 @@ class _DriverView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          title: const Text('Modo Conductor'),
+          title: const Row(
+            children: [
+              Icon(Icons.directions_car_filled_rounded, size: 22),
+              SizedBox(width: 10),
+              Text('Conductor'),
+            ],
+          ),
           actions: [
             IconButton(
               onPressed: () => _openChat(context),
-              icon: const Icon(Icons.chat_rounded),
+              icon: const Icon(Icons.chat_bubble_rounded),
               tooltip: 'Abrir chat',
             ),
-            TextButton.icon(
-              onPressed: () => _exitRole(context),
-              icon: const Icon(Icons.logout_rounded),
-              label: const Text('Salir'),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: Colors.white.withValues(alpha: 0.14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () => _exitRole(context),
+                icon: const Icon(Icons.logout_rounded, size: 18),
+                label: const Text('Salir'),
+              ),
             ),
           ],
         ),
@@ -162,44 +179,62 @@ class _GpsStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     if (state.status == DriverLocationStatus.permissionDenied) {
       return Card(
-        elevation: 0,
-        color: theme.colorScheme.errorContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        color: AppColors.dangerSoft,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: AppColors.danger.withValues(alpha: 0.35)),
+        ),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.location_off_rounded,
-                      color: theme.colorScheme.onErrorContainer),
-                  const SizedBox(width: 8),
-                  Expanded(
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.danger.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(
+                      Icons.location_off_rounded,
+                      color: AppColors.danger,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  const Expanded(
                     child: Text(
                       'Permiso de ubicación denegado',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: theme.colorScheme.onErrorContainer,
+                      style: TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.danger,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Text(
                 state.message ??
                     'Se necesita acceso a tu ubicación para compartir la posición del vehículo cada 15 segundos con el supervisor.',
-                style: TextStyle(color: theme.colorScheme.onErrorContainer),
+                style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  height: 1.35,
+                ),
               ),
-              const SizedBox(height: 12),
-              FilledButton.tonalIcon(
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.danger,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: onRetryPermission,
-                icon: const Icon(Icons.location_on_rounded),
+                icon: const Icon(Icons.location_on_rounded, size: 18),
                 label: const Text('Solicitar permiso nuevamente'),
               ),
             ],
@@ -209,64 +244,204 @@ class _GpsStatusCard extends StatelessWidget {
     }
 
     final pos = state.lastSentPosition;
+    final isTracking = state.status == DriverLocationStatus.tracking;
 
     return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-      ),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.gps_fixed_rounded,
-                  color: state.status == DriverLocationStatus.tracking
-                      ? Colors.green.shade700
-                      : theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Ubicación en tiempo real (cada 15 s)',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                Container(
+                  padding: const EdgeInsets.all(9),
+                  decoration: BoxDecoration(
+                    color: isTracking
+                        ? AppColors.tealSoft
+                        : AppColors.primarySoft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    Icons.gps_fixed_rounded,
+                    color: isTracking ? AppColors.teal : AppColors.primary,
+                    size: 20,
                   ),
                 ),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Ubicación en tiempo real',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        'Envío automático cada 15 segundos',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (isTracking)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.tealSoft,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Text(
+                      'ACTIVO',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.teal,
+                      ),
+                    ),
+                  ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 14),
             if (state.status == DriverLocationStatus.initializing)
-              const Text('Solicitando permiso y obteniendo primera ubicación...')
+              const Row(
+                children: [
+                  SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Solicitando permiso y obteniendo primera ubicación...',
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                  ),
+                ],
+              )
             else if (pos != null) ...[
-              Text(
-                'Lat: ${pos.point.latitude.toStringAsFixed(5)}  •  '
-                'Lng: ${pos.point.longitude.toStringAsFixed(5)}',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _CoordPill(
+                      label: 'Latitud',
+                      value: pos.point.latitude.toStringAsFixed(5),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _CoordPill(
+                      label: 'Longitud',
+                      value: pos.point.longitude.toStringAsFixed(5),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                'Posiciones enviadas: ${state.sentCount}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  const Icon(
+                    Icons.cloud_done_rounded,
+                    size: 16,
+                    color: AppColors.teal,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Posiciones enviadas: ${state.sentCount}',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
               ),
             ] else if (state.message != null)
-              Text(
-                state.message!,
-                style: TextStyle(color: theme.colorScheme.error),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.dangerSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.wifi_off_rounded,
+                      size: 18,
+                      color: AppColors.danger,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        state.message!,
+                        style: const TextStyle(
+                          color: AppColors.danger,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               )
             else
-              const Text('Esperando primer envío de ubicación...'),
+              const Text(
+                'Esperando primer envío de ubicación...',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _CoordPill extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _CoordPill({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.canvas,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ],
       ),
     );
   }
